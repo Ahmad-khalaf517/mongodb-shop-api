@@ -1,0 +1,86 @@
+### Shop API requests
+### Open in VS Code with the "REST Client" extension and click "Send Request" above each block.
+### Replace the ids with real ones from GET /api/products and GET /api/users.
+
+@base = http://localhost:4000/api
+
+### Health
+GET {{base}}/health
+
+### All products (cheapest first)
+GET {{base}}/products
+
+### Filters: category, price range, in stock, search, sort, paging
+GET {{base}}/products?category=audio&minPrice=5&inStock=true&sort=-price&limit=5&page=1
+
+### Bad query value → 400 (CastError)
+GET {{base}}/products?minPrice=abc
+
+### One product (paste an id)
+GET {{base}}/products/PASTE_PRODUCT_ID
+
+### Invalid id → 400
+GET {{base}}/products/abc
+
+### Create a product → 201
+POST {{base}}/products
+Content-Type: application/json
+
+{ "name": "Desk lamp XL", "price": "29", "category": "home", "stock": 3, "tags": ["office"] }
+
+### Create with mistakes → 400 + one message per field
+POST {{base}}/products
+Content-Type: application/json
+
+{ "name": "", "price": "abc", "category": "toys", "stock": -3 }
+
+### Update → runValidators rejects a negative price
+PATCH {{base}}/products/PASTE_PRODUCT_ID
+Content-Type: application/json
+
+{ "price": -5 }
+
+### Delete → 204
+DELETE {{base}}/products/PASTE_PRODUCT_ID
+
+### Users (passwords never returned)
+GET {{base}}/users
+
+### Register → password hashed by the pre('save') hook
+POST {{base}}/users
+Content-Type: application/json
+
+{ "name": "Nour", "email": "Nour@Shop.dev", "password": "secret-123" }
+
+### Same email again → 409 (unique index)
+POST {{base}}/users
+Content-Type: application/json
+
+{ "name": "Nour 2", "email": "nour@shop.dev", "password": "secret-123" }
+
+### Login check (seeded users use password123)
+POST {{base}}/users/login
+Content-Type: application/json
+
+{ "email": "ahmad@shop.dev", "password": "password123" }
+
+### Place an order (paste a user id and a product id)
+POST {{base}}/orders
+Content-Type: application/json
+
+{ "customer": "PASTE_USER_ID", "items": [{ "product": "PASTE_PRODUCT_ID", "qty": 2 }] }
+
+### Orders with populate()
+GET {{base}}/orders?status=paid
+
+### Change status (enum enforced)
+PATCH {{base}}/orders/PASTE_ORDER_ID/status
+Content-Type: application/json
+
+{ "status": "paid" }
+
+### Aggregation: top customers ($match → $group → $sort → $limit → $lookup)
+GET {{base}}/stats/top-customers
+
+### Aggregation: per category
+GET {{base}}/stats/categories
