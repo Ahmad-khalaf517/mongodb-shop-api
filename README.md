@@ -15,8 +15,8 @@ The runnable companion to the **MongoDB + Mongoose** slides. It uses the same sh
 ## 2 · Quick start (no database setup)
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 Open **http://localhost:4000**. With no `.env`, the app starts a temporary **in-memory MongoDB** and fills it with the sample data. Data resets every time you restart, which is ideal for class.
@@ -25,7 +25,7 @@ Open **http://localhost:4000**. With no `.env`, the app starts a temporary **in-
 
 1. Create a free cluster on **MongoDB Atlas**, add a database user, and allow your IP under *Network Access*.
 2. Copy `.env.example` to `.env` and set `MONGODB_URI`. Keep the database name `shop` in the string.
-3. Run `npm run seed` once to load the sample data, then `npm run dev`.
+3. Run `pnpm run seed` once to load the sample data, then `pnpm run dev`.
 4. Open the same data in **Compass** or **mongosh** with the same connection string.
 
 > `.env` is in `.gitignore`. Never commit a connection string: it contains your password.
@@ -35,13 +35,13 @@ Open **http://localhost:4000**. With no `.env`, the app starts a temporary **in-
 | Slides | Topic | Run |
 |---|---|---|
 | 6 | Connecting, `.env` | open `src/db.ts`, `.env.example` |
-| 7–11 | Create, Read, Update, Delete | `npm run lab:1` |
-| 8–9 | Query operators, projection, sort, limit | `npm run lab:2` |
-| 12–13 | Indexes, `explain()`, unique, compound | `npm run lab:3` (20,000 users: COLLSCAN vs IXSCAN) |
-| 14–16 | Embed vs reference, aggregation, `$lookup` | `npm run lab:4` |
-| 18–19 | Mongoose schema, casting, validation | `npm run lab:5`, `npm run test:models` |
-| 20 | CRUD routes in Express | `src/routes/products.ts`, `npm run dev`, then the test page |
-| 21–22 | `populate()`, hooks, hashing | `npm run lab:6` |
+| 7–11 | Create, Read, Update, Delete | `pnpm run lab:1` |
+| 8–9 | Query operators, projection, sort, limit | `pnpm run lab:2` |
+| 12–13 | Indexes, `explain()`, unique, compound | `pnpm run lab:3` (20,000 users: COLLSCAN vs IXSCAN) |
+| 14–16 | Embed vs reference, aggregation, `$lookup` | `pnpm run lab:4` |
+| 18–19 | Mongoose schema, casting, validation | `npm run lab:5`, `pnpm run test:models` |
+| 20 | CRUD routes in Express | `src/routes/products.ts`, `pnpm run dev`, then the test page |
+| 21–22 | `populate()`, hooks, hashing | `pnpm run lab:6` |
 | 23 | The whole flow | test page → place an order → watch stock and top customers change |
 
 Every lab resets the sample data first, so students can run them in any order, as many times as they like. Each lab ends with **TRY IT** tasks.
@@ -98,7 +98,7 @@ public/index.html        click-through test page
 
 | Problem | Fix |
 |---|---|
-| First `npm run dev` is slow or fails downloading MongoDB | It downloads ≈ 100 MB once. Check your internet, or use Atlas through `MONGODB_URI`. |
+| First `pnpm run dev` is slow or fails downloading MongoDB | It downloads ≈ 100 MB once. Check your internet, or use Atlas through `MONGODB_URI`. |
 | `MongooseServerSelectionError` with Atlas | Add your IP in Atlas → Network Access, and check the username and password in the string. |
 | `EADDRINUSE: 4000` | Another app is using port 4000. Set `PORT=4001` in `.env`. |
 | Password special characters break the URI | URL-encode them (`@` → `%40`, `#` → `%23`). |
